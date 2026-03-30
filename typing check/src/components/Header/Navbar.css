@@ -1,0 +1,133 @@
+/* ================= HEADER TOP ================= */
+
+.header-top {
+  background-color: #4F46E5;
+  color: white;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.my-navbar  {
+  background-color: red !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+/* ================= DESKTOP NAV ================= */
+
+.custom-navbar {
+  background: #ffffff;
+  position: relative;
+  z-index: 1100; /* navbar above everything by default */
+}
+
+.nav-link {
+  font-weight: 600 !important;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #4F46E5 !important;
+}
+
+/* Smooth underline effect */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #4F46E5;
+  transition: 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ================= TOGGLER ================= */
+
+.navbar-toggler.myBtn {
+  border: none !important;
+  background: #f3f4f6;
+  padding: 6px 10px;
+  border-radius: 10px;
+  transition: 0.3s ease;
+  position: relative;
+  z-index: 1200; /* toggler always above overlay and drawer */
+}
+
+.navbar-toggler.myBtn:hover {
+  background: #e5e7eb;
+}
+
+.navbar-toggler.myBtn:focus {
+  box-shadow: none !important;
+}
+
+/* ================= MOBILE DRAWER ================= */
+
+@media (max-width: 991px) {
+
+  .custom-collapse {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 280px;
+    background: #ffffff;
+    padding: 2rem;
+    box-shadow: -15px 0 40px rgba(0, 0, 0, 0.08);
+    display: flex !important;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.4s ease-in-out;
+    z-index: 1150; /* above overlay but below toggler */
+  }
+
+  .custom-collapse.show {
+    transform: translateX(0);
+  }
+
+  .navbar-nav {
+    flex-direction: column;
+    margin-top: 3rem;
+    gap: 1.2rem;
+  }
+
+  .navbar-nav .nav-link {
+    font-size: 16px;
+    padding: 8px 0;
+  }
+
+  /* Overlay behind drawer and toggler */
+  .mobile-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(3px);
+    z-index: 1040;
+  }
+
+  .header-top {
+    display: none;
+  }
+}
+
+/* ================= OPTIONAL IMPROVEMENTS ================= */
+
+/* Smooth hover for mobile drawer links */
+@media (max-width: 991px) {
+  .custom-collapse .nav-link {
+    transition: 0.3s;
+  }
+  .custom-collapse .nav-link:hover {
+    color: #4F46E5 !important;
+    transform: translateX(5px);
+  }
+}
